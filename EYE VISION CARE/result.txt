@@ -1,0 +1,94 @@
+=================================================================
+  RESUME TRAINING  (Epoch 31 → 40)
+  Remaining epochs : 10
+  Checkpoint       : /kaggle/input/models/shijo96john/30-epoch-best-efficientnetb3-eye/keras/default/1/best_efficientnetb3_eye.pth
+  Device           : cuda  (GPUs: 2)
+=================================================================
+Split → Train:4474 | Val:959 | Test:959
+  Using 2 GPUs — DataParallel
+
+Loading checkpoint: /kaggle/input/models/shijo96john/30-epoch-best-efficientnetb3-eye/keras/default/1/best_efficientnetb3_eye.pth
+  Loaded epoch     : 30
+  Best val acc     : 0.0000
+  Continuing from  : Epoch 31 → 40
+
+=====================================================================================
+  Training  Epoch 31 → 40
+=====================================================================================
+  Checkpoint saved → best_efficientnetb3_eye.pth
+Ep[31/40] Tr Loss:0.2554 Acc:0.6192 F1:0.8407  |  Vl Loss:0.6088 Acc:0.5923 F1:0.8047 P:0.7800 R:0.8421  *** BEST ***
+  Checkpoint saved → latest_checkpoint.pth
+Ep[32/40] Tr Loss:0.2836 Acc:0.5946 F1:0.8172  |  Vl Loss:0.7171 Acc:0.5631 F1:0.8025 P:0.7743 R:0.8489
+  Checkpoint saved → checkpoint_ep32.pth
+  Checkpoint saved → latest_checkpoint.pth
+  Checkpoint saved → best_efficientnetb3_eye.pth
+Ep[33/40] Tr Loss:0.2674 Acc:0.5973 F1:0.8185  |  Vl Loss:0.6162 Acc:0.6100 F1:0.8229 P:0.7919 R:0.8646  *** BEST ***
+  Checkpoint saved → latest_checkpoint.pth
+  Checkpoint saved → best_efficientnetb3_eye.pth
+Ep[34/40] Tr Loss:0.2636 Acc:0.6234 F1:0.8310  |  Vl Loss:0.5038 Acc:0.6361 F1:0.8255 P:0.7794 R:0.8838  *** BEST ***
+  Checkpoint saved → checkpoint_ep34.pth
+  Checkpoint saved → latest_checkpoint.pth
+  Checkpoint saved → best_efficientnetb3_eye.pth
+Ep[35/40] Tr Loss:0.2378 Acc:0.6495 F1:0.8397  |  Vl Loss:0.5502 Acc:0.6475 F1:0.8179 P:0.7750 R:0.8793  *** BEST ***
+  Checkpoint saved → latest_checkpoint.pth
+  Checkpoint saved → best_efficientnetb3_eye.pth
+Ep[36/40] Tr Loss:0.2236 Acc:0.6742 F1:0.8545  |  Vl Loss:0.5265 Acc:0.6663 F1:0.8229 P:0.7789 R:0.8794  *** BEST ***
+  Checkpoint saved → checkpoint_ep36.pth
+  Checkpoint saved → latest_checkpoint.pth
+  Checkpoint saved → best_efficientnetb3_eye.pth
+Ep[37/40] Tr Loss:0.2230 Acc:0.6920 F1:0.8643  |  Vl Loss:0.5758 Acc:0.6872 F1:0.8377 P:0.8149 R:0.8732  *** BEST ***
+  Checkpoint saved → latest_checkpoint.pth
+  Checkpoint saved → best_efficientnetb3_eye.pth
+Ep[38/40] Tr Loss:0.1849 Acc:0.7183 F1:0.8867  |  Vl Loss:0.6599 Acc:0.7028 F1:0.8442 P:0.8501 R:0.8544  *** BEST ***
+  Checkpoint saved → checkpoint_ep38.pth
+  Checkpoint saved → latest_checkpoint.pth
+Ep[39/40] Tr Loss:0.1830 Acc:0.7102 F1:0.8749  |  Vl Loss:0.6116 Acc:0.6882 F1:0.8418 P:0.8303 R:0.8651
+  Checkpoint saved → latest_checkpoint.pth
+Ep[40/40] Tr Loss:0.1630 Acc:0.7250 F1:0.8893  |  Vl Loss:0.5844 Acc:0.6799 F1:0.8333 P:0.8080 R:0.8737
+  Checkpoint saved → checkpoint_ep40.pth
+  Checkpoint saved → latest_checkpoint.pth
+
+Best Val Accuracy: 0.7028  @ Epoch 38
+
+Loading best model for test evaluation...
+
+=======================================================
+  TEST SET RESULTS
+=======================================================
+  Accuracy  : 0.7007  (70.07%)
+  Precision : 0.8430
+  Recall    : 0.8638
+  F1 Score  : 0.8494
+=======================================================
+                                          precision    recall  f1-score   support
+
+                         N Normal Retina       0.76      0.92      0.83       317
+                  D Diabetic Retinopathy       0.80      0.85      0.82       315
+                              G Glaucoma       0.80      0.83      0.81        63
+                              C Cataract       0.97      0.90      0.93        68
+A Age-related Macular Degeneration (AMD)       0.88      0.92      0.90        48
+              H Hypertensive Retinopathy       0.90      0.76      0.83        34
+                                M Myopia       1.00      0.89      0.94        46
+                                 O Other       0.64      0.84      0.73       225
+
+                               micro avg       0.77      0.87      0.82      1116
+                               macro avg       0.84      0.86      0.85      1116
+                            weighted avg       0.78      0.87      0.82      1116
+                             samples avg       0.82      0.88      0.83      1116
+
+
+Saved files in /kaggle/working/:
+  .virtual_documents                             0.0 MB
+  best_efficientnetb3_eye.pth                    163.1 MB
+  checkpoint_ep32.pth                            163.1 MB
+  checkpoint_ep34.pth                            163.1 MB
+  checkpoint_ep36.pth                            163.1 MB
+  checkpoint_ep38.pth                            163.1 MB
+  checkpoint_ep40.pth                            163.1 MB
+  class_distribution.png                         0.1 MB
+  efficientnetb3_eye_final.pth                   54.7 MB
+  latest_checkpoint.pth                          163.1 MB
+  metrics.json                                   0.0 MB
+  sample_augmented.png                           1.7 MB
+  training_curves_final.png                      0.2 MB
+  training_curves_recovered.png                  0.2 MB

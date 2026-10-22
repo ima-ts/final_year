@@ -1,0 +1,45 @@
+{% include 'admin_header.html' %}
+
+<main class="main-content">
+  <div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <!-- Edit Category Card -->
+        <div class="card shadow-lg p-4">
+          <h3 class="text-center mb-4 fw-bold text-primary">
+            <i class="fas fa-edit me-2"></i> Edit Category
+          </h3>
+
+          <!-- Messages -->
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} text-center">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <!-- Edit Form -->
+          <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Category Name</label>
+              <input type="text" name="category_name" class="form-control" value="{{ category.category_name }}" required>
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-success">
+                <i class="fas fa-save me-1"></i> Update Category
+              </button>
+              <a href="{% url 'admin_add_category' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-1"></i> Back
+              </a>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>

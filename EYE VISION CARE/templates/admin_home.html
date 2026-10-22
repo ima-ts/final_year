@@ -1,0 +1,127 @@
+{% include 'admin_header.html' %}
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- Dashboard Overview Card -->
+  <div class="dashboard-card">
+    <div class="card-header">
+      <h5>
+        <i class="fas fa-tachometer-alt"></i>
+        Admin Dashboard
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-lg-8">
+          <h4 class="mb-3" style="color: var(--secondary-color); font-weight: 700;">
+            EyeQ – Eye Care Management System
+          </h4>
+          <p class="text-muted mb-4" style="font-size: 1.1rem; line-height: 1.6;">
+            Manage eye specialists, patients, appointments, diagnoses, and eye care product sales efficiently.
+            As an administrator, you oversee the complete EyeQ ecosystem including medical services and eye-related shopping.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span>Approve and manage eye specialist registrations</span>
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span>Monitor patient appointments and consultation bookings</span>
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span>Track diagnosis reports and treatment records</span>
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span>Manage eye care stores and approve product listings</span>
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span>Oversee orders, payments, and delivery of eye-related products</span>
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span>Handle user complaints, feedback, and system reports</span>
+            </li>
+          </ul>
+
+        </div>
+
+        <div class="col-lg-4 text-center">
+          <div style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-radius: 15px; padding: 30px; margin-top: 20px;">
+            <div style="font-size: 4rem; color: var(--primary-color); margin-bottom: 20px;">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h5 style="color: var(--secondary-color); font-weight: 700; margin-bottom: 15px;">
+              EyeQ Insights
+            </h5>
+            <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 20px;">
+              Gain insights into eye consultations, patient activity, specialist performance,
+              and eye care product sales to ensure quality vision care.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const counters = document.querySelectorAll('.stat-number');
+    counters.forEach(counter => {
+        const target = counter.innerText.replace(/[^0-9]/g, '');
+        const count = +target;
+        const increment = count / 200;
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += increment;
+            if(current >= count) {
+                counter.innerText = counter.innerText;
+                clearInterval(timer);
+            } else {
+                counter.innerText = Math.ceil(current).toLocaleString();
+            }
+        }, 1);
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            if(this.getAttribute('href') === '#') {
+                e.preventDefault();
+            }
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    const createMobileToggle = () => {
+        if(window.innerWidth <= 768) {
+            const header = document.querySelector('.header-left h4');
+            if (header) {
+              header.innerHTML = '<i class="fas fa-bars me-2" id="mobile-toggle"></i>Admin Dashboard';
+            }
+
+            const toggle = document.getElementById('mobile-toggle');
+            if (toggle) {
+              toggle.addEventListener('click', () => {
+                  document.querySelector('.sidebar').classList.toggle('active');
+              });
+            }
+        }
+    };
+
+    createMobileToggle();
+    window.addEventListener('resize', createMobileToggle);
+});
+</script>

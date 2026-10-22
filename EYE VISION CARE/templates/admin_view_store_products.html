@@ -1,0 +1,97 @@
+{% include 'admin_header.html' %}
+
+<main class="main-content">
+  <div class="container mt-5 mb-5">
+    <div class="card shadow-lg p-4 rounded-4">
+
+      <h3 class="text-center mb-4 fw-bold text-primary">
+        <i class="fas fa-store me-2"></i> Products of "{{ store.store_name }}"
+      </h3>
+
+      {% if product_list %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center align-middle">
+          <thead class="table-primary">
+            <tr>
+              <th>#</th>
+              <th>Category</th>
+              <th>Product Name</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Image</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in product_list %}
+            {% with p=item.product %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ p.category.category_name }}</td>
+              <td class="fw-semibold">{{ p.product_name }}</td>
+              <td>{{ p.description }}</td>
+              <td>₹{{ p.price }}</td>
+              <td>{{ p.stock }}</td>
+              <td>
+                {% if p.image %}
+                  <img src="{{ p.image.url }}" alt="Product Image" style="max-width: 90px; border-radius: 8px;">
+                {% else %}
+                  <span class="text-muted">No Image</span>
+                {% endif %}
+              </td>
+              <td>{{ p.date }}</td>
+              <td>
+                <!-- Ratings toggle -->
+                <button class="btn btn-outline-warning btn-sm me-1" type="button" data-bs-toggle="collapse" data-bs-target="#ratings-{{ p.id }}" aria-expanded="false" aria-controls="ratings-{{ p.id }}">
+                  <i class="fas fa-star me-1"></i> Ratings ({{ item.avg_rating }})
+                </button>
+
+                <!-- Orders button -->
+                <a href="{% url 'admin_view_product_orders' p.id %}" class="btn btn-outline-success btn-sm">
+                  <i class="fas fa-credit-card me-1"></i> Orders ({{ item.total_orders }})
+                </a>
+              </td>
+            </tr>
+
+            <!-- Collapsible Ratings Row -->
+            <tr class="collapse" id="ratings-{{ p.id }}">
+              <td colspan="9" class="p-0">
+                <div class="card card-body bg-light">
+                  {% if item.ratings %}
+                    {% for r in item.ratings %}
+                      <div class="border-bottom py-2">
+                        <strong>{{ r.USER.username }}</strong> rated <strong>{{ r.rating }}</strong>
+                        <span class="text-muted">on {{ r.date }}</span>
+                        <p>{{ r.review }}</p>
+                      </div>
+                    {% endfor %}
+                  {% else %}
+                    <p class="text-center text-muted m-0">No ratings yet.</p>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+
+            {% endwith %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-center text-muted mt-4">No products added yet.</p>
+      {% endif %}
+
+      <div class="text-center mt-4">
+        <a href="{% url 'admin_view_store' %}" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-left me-1"></i> Back to Stores
+        </a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- Make sure Bootstrap JS is included for collapse -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

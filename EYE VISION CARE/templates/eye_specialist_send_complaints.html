@@ -1,0 +1,307 @@
+{% include 'eye_specialist_header.html' %}
+
+<style>
+  .complaints-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .page-title {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .page-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .complaint-form-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    margin-bottom: 32px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .form-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: #f8fafc;
+    resize: vertical;
+    min-height: 120px;
+    transition: all 0.2s ease;
+  }
+
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: white;
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+
+  .form-textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px var(--ring);
+  }
+
+  .submit-btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--ring);
+  }
+
+  .alert {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+  }
+
+  .alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+  .complaints-list-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .complaints-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .complaints-table thead {
+    background: linear-gradient(135deg, rgba(14, 165, 169, 0.08), rgba(124, 211, 252, 0.08));
+  }
+
+  .complaints-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid rgba(14, 165, 169, 0.2);
+  }
+
+  .complaints-table th:first-child {
+    border-radius: 10px 0 0 0;
+  }
+
+  .complaints-table th:last-child {
+    border-radius: 0 10px 0 0;
+  }
+
+  .complaints-table td {
+    padding: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .complaints-table tbody tr {
+    transition: background 0.2s ease;
+  }
+
+  .complaints-table tbody tr:hover {
+    background: rgba(14, 165, 169, 0.02);
+  }
+
+  .serial-number {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .no-reply {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  .reply-text {
+    color: #059669;
+    font-weight: 500;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+
+  .empty-state i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.3;
+  }
+
+  @media (max-width: 768px) {
+    .complaint-form-card,
+    .complaints-list-card {
+      padding: 20px;
+    }
+
+    .complaints-table {
+      font-size: 13px;
+    }
+
+    .complaints-table th,
+    .complaints-table td {
+      padding: 10px 8px;
+    }
+  }
+</style>
+
+<div class="complaints-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">💬 My Complaints</h1>
+    <p class="page-subtitle">Submit and track your complaints</p>
+  </div>
+
+  <!-- Messages -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- Complaint Form -->
+  <div class="complaint-form-card">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Your Complaint</label>
+        <textarea 
+          name="complaint" 
+          class="form-textarea" 
+          placeholder="Describe your concern or issue in detail..." 
+          required
+        ></textarea>
+      </div>
+      <div style="text-align: center;">
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-paper-plane"></i>
+          <span>Send Complaint</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Complaints List -->
+  <div class="complaints-list-card">
+    <h4 class="section-title">
+      <i class="fas fa-list"></i>
+      <span>Previous Complaints</span>
+    </h4>
+
+    {% if complaints %}
+      <div style="overflow-x: auto;">
+        <table class="complaints-table">
+          <thead>
+            <tr>
+              <th style="width: 60px;">#</th>
+              <th style="width: 35%;">Complaint</th>
+              <th style="width: 35%;">Reply</th>
+              <th style="width: 140px;">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in complaints %}
+            <tr>
+              <td class="serial-number">{{ forloop.counter }}</td>
+              <td>{{ c.complaint_text }}</td>
+              <td>
+                {% if c.reply %}
+                  <span class="reply-text">{{ c.reply }}</span>
+                {% else %}
+                  <span class="no-reply">No reply yet</span>
+                {% endif %}
+              </td>
+              <td>{{ c.date }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <p>No complaints sent yet.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+{% include 'public_footer.html' %}

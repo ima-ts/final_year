@@ -1,0 +1,304 @@
+{% include 'store_header.html' %}
+
+<style>
+  .store-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+  }
+  
+  .welcome-section {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  
+  .welcome-title {
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  
+  .welcome-subtitle {
+    color: var(--muted);
+    font-size: 18px;
+    margin: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .hero-visual {
+    max-width: 900px;
+    margin: 40px auto;
+    position: relative;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    padding: 30px;
+    border-radius: 0 0 20px 20px;
+    color: white;
+  }
+
+  .hero-overlay h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  .hero-overlay p {
+    margin: 0;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+  
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+  
+  .dashboard-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+  }
+  
+  .dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(14, 165, 169, 0.15);
+  }
+  
+  .card-image-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .dashboard-card:hover .card-image {
+    transform: scale(1.05);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(14, 165, 169, 0.3);
+  }
+
+  .card-content {
+    padding: 24px;
+  }
+  
+  .card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 10px;
+  }
+  
+  .card-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 20px;
+    line-height: 1.6;
+  }
+  
+  .card-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px var(--ring);
+  }
+  
+  .card-button:hover {
+    background: var(--accent-dark);
+    transform: scale(1.02);
+    color: white;
+  }
+
+  .info-banner {
+    background: linear-gradient(135deg, rgba(14, 165, 169, 0.08), rgba(124, 211, 252, 0.08));
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 50px;
+    border: 1px solid rgba(14, 165, 169, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .info-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 8px 20px var(--ring);
+  }
+
+  .info-content h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .info-content p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+      height: 240px;
+    }
+
+    .info-banner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+
+<div class="store-container">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <h1 class="welcome-title">Welcome to Your Store 🏪</h1>
+    <p class="welcome-subtitle">
+      Manage your eye care products and orders efficiently
+    </p>
+  </div>
+
+  <!-- Hero Image -->
+  <div class="hero-visual">
+    <img src="./media/August-Blog-Banner-2.jpg"
+         alt="Eye Care Products Store" 
+         class="hero-image">
+    <div class="hero-overlay">
+      <h2>Premium Eye Care Products</h2>
+      <p>Quality glasses, contact lenses, and eye care essentials</p>
+    </div>
+  </div>
+
+  <!-- Dashboard Cards -->
+  <div class="dashboard-grid">
+    <!-- Add Product Card -->
+    <div class="dashboard-card">
+      <div class="card-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=400&h=300&fit=crop" 
+             alt="Add Products" 
+             class="card-image">
+        <div class="card-badge">New</div>
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">Add Products</h3>
+        <p class="card-description">
+          Add new eyeglasses, contact lenses, and eye care products to your inventory
+        </p>
+        <a href="/store_add_product" class="card-button">Add Product</a>
+      </div>
+    </div>
+
+    <!-- View Products Card -->
+    <div class="dashboard-card">
+      <div class="card-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?w=400&h=300&fit=crop" 
+             alt="View Products" 
+             class="card-image">
+        <div class="card-badge">Manage</div>
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">View Products</h3>
+        <p class="card-description">
+          Browse and manage your complete product catalog with pricing and availability
+        </p>
+        <a href="/store_view_product" class="card-button">View Products</a>
+      </div>
+    </div>
+
+    <!-- View Orders Card -->
+    <div class="dashboard-card">
+      <div class="card-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&h=300&fit=crop" 
+             alt="View Orders" 
+             class="card-image">
+        <div class="card-badge">Orders</div>
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">View Orders</h3>
+        <p class="card-description">
+          Track customer orders, process shipments, and manage order fulfillment
+        </p>
+        <a href="/store_view_all_orders" class="card-button">View Orders</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Banner -->
+  <div class="info-banner">
+    <div class="info-icon">
+      👓
+    </div>
+    <div class="info-content">
+      <h3>Your Eye Care Product Store</h3>
+      <p>
+        From designer frames to prescription lenses, contact lens solutions to eye care accessories - 
+        manage your complete inventory and deliver exceptional service to your customers. 
+        Keep track of stock levels, process orders efficiently, and grow your business.
+      </p>
+    </div>
+  </div>
+</div>
+
+{% include 'public_footer.html' %}

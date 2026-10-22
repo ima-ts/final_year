@@ -1,0 +1,69 @@
+{% include 'admin_header.html' %}
+
+<main class="main-content">
+  <div class="container mt-5 mb-5">
+    <div class="card shadow-lg p-4 rounded-4">
+
+      <!-- Page Title -->
+      <h3 class="text-center mb-4 fw-bold text-primary">
+        <i class="fas fa-credit-card me-2"></i> Orders for "{{ product.product_name }}"
+      </h3>
+
+
+
+      <!-- Orders Table -->
+      {% if order_list %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center align-middle">
+          <thead class="table-primary">
+            <tr>
+              <th>#</th>
+              <th>Username</th>
+              <th>Quantity</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Address</th>
+              <th>Order Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in order_list %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ item.order.user.username }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>₹{{ item.amount }}</td>
+              <td>
+                {% if item.order.status == 'paid' %}
+                  <span class="badge bg-success">{{ item.order.status|capfirst }}</span>
+                {% else %}
+                  <span class="badge bg-warning">{{ item.order.status|capfirst }}</span>
+                {% endif %}
+              </td>
+              <td>{{ item.order.address|default:"-" }}</td>
+              <td>{{ item.order.date }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Total Paid Orders -->
+      <div class="text-center mt-3">
+        <p><strong>Total Paid Orders:</strong> {{ total_orders }}</p>
+      </div>
+
+      {% else %}
+        <p class="text-center text-muted mt-4">No orders for this product yet.</p>
+      {% endif %}
+
+      <!-- Back Button -->
+      <div class="text-center mt-4">
+        <a href="{% url 'admin_view_store_products' product.store.id %}" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-left me-1"></i> Back to Products
+        </a>
+      </div>
+
+    </div>
+  </div>
+</main>

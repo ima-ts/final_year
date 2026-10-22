@@ -1,0 +1,115 @@
+{% include 'eye_specialist_header.html' %}
+
+<style>
+:root {
+  --accent: #10b981;
+  --accent-dark: #059669;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --ring: rgba(16,185,129,0.2);
+}
+
+body {
+  background: #f8fafc;
+  font-family: 'Poppins', sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.page-title {
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.card-form {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+  margin-bottom: 32px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--text);
+  background: #f8fafc;
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px var(--ring);
+}
+
+.submit-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--ring);
+}
+
+@media (max-width: 768px) {
+  .card-form {
+    padding: 20px;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}
+</style>
+
+<div class="container mt-5">
+  <div class="page-header">
+    <h1 class="page-title">✏️ Update Prescription</h1>
+    <p class="page-subtitle">Booking #{{ pres.booking.id }}</p>
+  </div>
+
+  <div class="card-form">
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="analysis" class="form-input" placeholder="Analysis" value="{{ pres.analysis }}" required>
+      <input type="text" name="medicine" class="form-input" placeholder="Medicine" value="{{ pres.medicine }}" required>
+      <input type="text" name="description" class="form-input" placeholder="Description" value="{{ pres.description }}" required>
+      <div style="text-align:center;">
+        <button type="submit" class="submit-btn">💾 Update Prescription</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% include 'public_footer.html' %}

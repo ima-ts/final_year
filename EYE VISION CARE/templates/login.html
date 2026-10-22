@@ -1,0 +1,28 @@
+{% include 'public_header.html' %}
+
+<!-- Login Hero Section -->
+<section class="hero" style="min-height:calc(100vh - 80px); display:flex; justify-content:center; align-items:center;">
+  <div style="max-width:400px; width:100%;">
+    <div class="card" style="padding:30px; border-radius:16px; box-shadow:0 12px 28px rgba(0,0,0,.06);">
+      <h2 style="text-align:center; margin-bottom:24px; color:var(--text); font-size:28px; font-weight:600;">Login</h2>
+      <form method="POST" action="/login">
+        {% csrf_token %}
+        <label style="display:block; margin-bottom:6px; font-weight:500;">Username</label>
+        <input type="text" name="username" placeholder="Enter username" required
+               style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+
+        <label style="display:block; margin-bottom:6px; font-weight:500;">Password</label>
+        <input type="password" name="password" placeholder="Enter password" required
+               style="width:100%; padding:10px; margin-bottom:20px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+
+        <button type="submit" class="btn btn-primary" style="width:100%; font-weight:600; padding:12px;">Login</button>
+      </form>
+
+      <p class="text-center" style="margin-top:15px; color:var(--muted); font-size:14px;">
+        Don't have an account? <a href="/register" style="color:var(--accent);">Register</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% include 'public_footer.html' %}

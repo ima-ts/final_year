@@ -1,0 +1,42 @@
+{% include 'admin_header.html' %}
+
+<main class="main-content">
+  <div class="container-fluid">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+      <h2 class="fw-bold text-primary mb-4 text-center">
+        <i class="fas fa-users me-2"></i>User Management
+      </h2>
+
+      {% if user %}
+      <div class="row g-4">
+        {% for u in user %}
+        <div class="col-md-4">
+          <div class="card shadow border-0 rounded-4 h-100">
+            <div class="card-body">
+              <h5 class="card-title text-primary fw-bold mb-2">
+                <i class="fas fa-user me-2"></i>{{ u.first_name }} {{ u.last_name }}
+              </h5>
+              <p class="text-muted mb-1"><strong>Username:</strong> {{ u.USER.username }}</p>
+              <p class="text-muted mb-1"><strong>Email:</strong> {{ u.email }}</p>
+              <p class="text-muted mb-1"><strong>Phone:</strong> {{ u.phone }}</p>
+              <p class="text-muted mb-1"><strong>Place:</strong> {{ u.place }}</p>
+              <p class="text-muted mb-1"><strong>Gender:</strong> {{ u.gender }}</p>
+              <p class="text-muted mb-1"><strong>Age:</strong> {{ u.age }}</p>
+              <p class="text-muted mb-1"><strong>Date Registered:</strong> {{ u.date_registered }}</p>
+
+              {% if u.profile_photo %}
+                <img src="{{ u.profile_photo }}" alt="Profile Photo" class="img-fluid rounded mt-3" style="max-height:150px;">
+              {% else %}
+                <p class="text-muted mt-3">No Profile Photo</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+        <p class="text-center text-muted mt-4">No users found.</p>
+      {% endif %}
+    </div>
+  </div>
+</main>

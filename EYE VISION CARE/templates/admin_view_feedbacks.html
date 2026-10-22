@@ -1,0 +1,57 @@
+{% include 'admin_header.html' %}
+
+<div class="main-content">
+  <h2 class="mb-4 text-center text-primary">All Feedbacks</h2>
+
+  {% if feedbacks %}
+    <div class="row g-4">
+      {% for f in feedbacks %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card feedback-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ f.USER.username }}</h5>
+            <p class="card-text">{{ f.feedback }}</p>
+            <div class="mt-auto text-end text-muted">
+              <small>{{ f.date }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info text-center">
+      No feedback submitted yet.
+    </div>
+  {% endif %}
+</div>
+
+<style>
+.feedback-card {
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.feedback-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.card-title {
+    font-weight: 700;
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    color: #555;
+    word-wrap: break-word;
+}
+</style>
+
+

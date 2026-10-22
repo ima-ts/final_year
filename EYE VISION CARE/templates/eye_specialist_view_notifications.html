@@ -1,0 +1,198 @@
+{% include 'eye_specialist_header.html' %}
+
+<style>
+  .notifications-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .page-title {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .page-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .notification-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px 24px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .notification-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--accent), #7dd3fc);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .notification-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 8px 20px rgba(14, 165, 169, 0.12);
+  }
+
+  .notification-card:hover::before {
+    opacity: 1;
+  }
+
+  .notification-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(14, 165, 169, 0.1), rgba(124, 211, 252, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 20px;
+  }
+
+  .notification-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .notification-text {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 8px;
+    word-break: break-word;
+  }
+
+  .notification-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .notification-date i {
+    font-size: 12px;
+  }
+
+  .empty-state {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 60px 20px;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+  }
+
+  .empty-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(14, 165, 169, 0.1), rgba(124, 211, 252, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 36px;
+    opacity: 0.5;
+  }
+
+  .empty-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .empty-text {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .notification-card {
+      padding: 16px 18px;
+      gap: 12px;
+    }
+
+    .notification-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+    }
+
+    .notification-text {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<div class="notifications-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">🔔 Notifications</h1>
+    <p class="page-subtitle">Stay updated with your latest alerts</p>
+  </div>
+
+  <!-- Notifications List -->
+  {% if notifications %}
+    <div class="notifications-list">
+      {% for notif in notifications %}
+        <div class="notification-card">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+          </div>
+          <div class="notification-content">
+            <p class="notification-text">{{ notif.notification_text }}</p>
+            <div class="notification-date">
+              <i class="fas fa-clock"></i>
+              <span>{{ notif.date|date:"F d, Y - g:i A" }}</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">
+        <i class="fas fa-bell-slash"></i>
+      </div>
+      <h3 class="empty-title">No Notifications</h3>
+      <p class="empty-text">You're all caught up! Check back later for updates.</p>
+    </div>
+  {% endif %}
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+{% include 'public_footer.html' %}

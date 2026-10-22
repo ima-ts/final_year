@@ -1,0 +1,123 @@
+{% include 'eye_specialist_header.html' %}
+
+<style>
+:root {
+  --accent: #0ea5e9;
+  --accent-dark: #0284c7;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --ring: rgba(14,165,169,0.2);
+}
+
+body {
+  background: #f8fafc;
+  font-family: 'Poppins', sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.page-title {
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.update-form-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+  margin-bottom: 32px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--text);
+  background: #f8fafc;
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px var(--ring);
+}
+
+.submit-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--ring);
+}
+
+@media (max-width: 768px) {
+  .update-form-card {
+    padding: 20px;
+  }
+}
+</style>
+
+<div class="container mt-5">
+  <div class="page-header">
+    <h1 class="page-title">🩺 Update Diagnosis </h1>
+    <p class="page-subtitle">Edit the diagnosis details below</p>
+  </div>
+
+  <div class="update-form-card">
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="disease" value="{{ diagnosis.disease }}" class="form-input" placeholder="Disease" required>
+      <input type="text" name="symptom_analysis" value="{{ diagnosis.symptom_analysis }}" class="form-input" placeholder="Symptom Analysis" required>
+      <input type="text" name="risk_factor" value="{{ diagnosis.risk_factor }}" class="form-input" placeholder="Risk Factor" required>
+      <select name="severity" class="form-select" required>
+        <option value="" disabled>Select Severity</option>
+        <option value="mild" {% if diagnosis.severity == 'mild' %}selected{% endif %}>Mild</option>
+        <option value="moderate" {% if diagnosis.severity == 'moderate' %}selected{% endif %}>Moderate</option>
+        <option value="severe" {% if diagnosis.severity == 'severe' %}selected{% endif %}>Severe</option>
+      </select>
+      <textarea name="description" class="form-textarea" rows="3" placeholder="Description" required>{{ diagnosis.description }}</textarea>
+      <textarea name="treatment_suggestions" class="form-textarea" rows="3" placeholder="Treatment Suggestions" required>{{ diagnosis.treatment_suggestions }}</textarea>
+      <div style="text-align:center;">
+        <button type="submit" class="submit-btn">💾 Update Diagnosis</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% include 'public_footer.html' %}

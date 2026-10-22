@@ -1,0 +1,459 @@
+{#{% include 'eye_specialist_header.html' %}#}
+{##}
+{#<style>#}
+{#  .profile-container {#}
+{#    max-width: 900px;#}
+{#    margin: 0 auto;#}
+{#    padding: 60px 20px 80px;#}
+{#  }#}
+{##}
+{#  .profile-header {#}
+{#    text-align: center;#}
+{#    margin-bottom: 40px;#}
+{#  }#}
+{##}
+{#  .profile-title {#}
+{#    font-size: clamp(28px, 4vw, 36px);#}
+{#    font-weight: 600;#}
+{#    color: var(--text);#}
+{#    margin: 0 0 8px;#}
+{#  }#}
+{##}
+{#  .profile-subtitle {#}
+{#    color: var(--muted);#}
+{#    font-size: 16px;#}
+{#    margin: 0;#}
+{#  }#}
+{##}
+{#  .profile-card {#}
+{#    background: var(--card);#}
+{#    border-radius: 20px;#}
+{#    padding: 40px;#}
+{#    border: 1px solid rgba(0, 0, 0, 0.06);#}
+{#    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);#}
+{#  }#}
+{##}
+{#  .profile-grid {#}
+{#    display: grid;#}
+{#    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));#}
+{#    gap: 24px;#}
+{#    margin-bottom: 24px;#}
+{#  }#}
+{##}
+{#  .profile-field {#}
+{#    background: #f8fafc;#}
+{#    border-radius: 12px;#}
+{#    padding: 18px;#}
+{#    border: 1px solid rgba(0, 0, 0, 0.05);#}
+{#    transition: all 0.2s ease;#}
+{#  }#}
+{##}
+{#  .profile-field:hover {#}
+{#    background: #f1f5f9;#}
+{#    border-color: rgba(14, 165, 169, 0.2);#}
+{#    transform: translateY(-2px);#}
+{#  }#}
+{##}
+{#  .field-label {#}
+{#    display: flex;#}
+{#    align-items: center;#}
+{#    gap: 8px;#}
+{#    font-size: 13px;#}
+{#    font-weight: 600;#}
+{#    color: var(--muted);#}
+{#    text-transform: uppercase;#}
+{#    letter-spacing: 0.5px;#}
+{#    margin-bottom: 10px;#}
+{#  }#}
+{##}
+{#  .field-icon {#}
+{#    color: var(--accent);#}
+{#    font-size: 16px;#}
+{#  }#}
+{##}
+{#  .field-value {#}
+{#    font-size: 16px;#}
+{#    color: var(--text);#}
+{#    font-weight: 500;#}
+{#    word-break: break-word;#}
+{#  }#}
+{##}
+{#  .document-section {#}
+{#    background: linear-gradient(135deg, rgba(14, 165, 169, 0.05), rgba(124, 211, 252, 0.05));#}
+{#    border-radius: 12px;#}
+{#    padding: 24px;#}
+{#    text-align: center;#}
+{#    border: 1px solid rgba(14, 165, 169, 0.15);#}
+{#    margin-top: 30px;#}
+{#  }#}
+{##}
+{#  .document-label {#}
+{#    display: flex;#}
+{#    align-items: center;#}
+{#    justify-content: center;#}
+{#    gap: 8px;#}
+{#    font-size: 14px;#}
+{#    font-weight: 600;#}
+{#    color: var(--muted);#}
+{#    margin-bottom: 16px;#}
+{#  }#}
+{##}
+{#  .view-doc-btn {#}
+{#    display: inline-flex;#}
+{#    align-items: center;#}
+{#    gap: 8px;#}
+{#    padding: 12px 24px;#}
+{#    background: var(--accent);#}
+{#    color: white;#}
+{#    text-decoration: none;#}
+{#    border-radius: 10px;#}
+{#    font-weight: 600;#}
+{#    transition: all 0.2s ease;#}
+{#    box-shadow: 0 4px 12px var(--ring);#}
+{#  }#}
+{##}
+{#  .view-doc-btn:hover {#}
+{#    background: var(--accent-dark);#}
+{#    transform: translateY(-2px);#}
+{#    box-shadow: 0 6px 16px var(--ring);#}
+{#    color: white;#}
+{#  }#}
+{##}
+{#  .no-document {#}
+{#    color: var(--muted);#}
+{#    font-style: italic;#}
+{#  }#}
+{##}
+{#  @media (max-width: 768px) {#}
+{#    .profile-card {#}
+{#      padding: 24px;#}
+{#    }#}
+{#    .profile-grid {#}
+{#      grid-template-columns: 1fr;#}
+{#    }#}
+{#  }#}
+{#</style>#}
+{##}
+{#<div class="profile-container">#}
+{#  <!-- Profile Header -->#}
+{#  <div class="profile-header">#}
+{#    <h1 class="profile-title">👨‍⚕️ My Profile</h1>#}
+{#    <p class="profile-subtitle">View your professional information</p>#}
+{#  </div>#}
+{##}
+{#  <!-- Profile Card -->#}
+{#  <div class="profile-card">#}
+{#    <!-- Personal Information -->#}
+{#    <div class="profile-grid">#}
+{#      <div class="profile-field">#}
+{#        <div class="field-label">#}
+{#          <i class="fa fa-user field-icon"></i>#}
+{#          <span>Name</span>#}
+{#        </div>#}
+{#        <div class="field-value">{{ eye_specialist.name }}</div>#}
+{#      </div>#}
+{##}
+{#      <div class="profile-field">#}
+{#        <div class="field-label">#}
+{#          <i class="fa fa-graduation-cap field-icon"></i>#}
+{#          <span>Qualification</span>#}
+{#        </div>#}
+{#        <div class="field-value">{{ eye_specialist.qualification }}</div>#}
+{#      </div>#}
+{##}
+{#      <div class="profile-field">#}
+{#        <div class="field-label">#}
+{#          <i class="fa fa-phone field-icon"></i>#}
+{#          <span>Phone</span>#}
+{#        </div>#}
+{#        <div class="field-value">{{ eye_specialist.phone }}</div>#}
+{#      </div>#}
+{##}
+{#      <div class="profile-field">#}
+{#        <div class="field-label">#}
+{#          <i class="fa fa-envelope field-icon"></i>#}
+{#          <span>Email</span>#}
+{#        </div>#}
+{#        <div class="field-value">{{ eye_specialist.email }}</div>#}
+{#      </div>#}
+{##}
+{#      <div class="profile-field">#}
+{#        <div class="field-label">#}
+{#          <i class="fa fa-map-marker-alt field-icon"></i>#}
+{#          <span>Place</span>#}
+{#        </div>#}
+{#        <div class="field-value">{{ eye_specialist.place }}</div>#}
+{#      </div>#}
+{##}
+{#      <div class="profile-field">#}
+{#        <div class="field-label">#}
+{#          <i class="fa fa-indian-rupee-sign field-icon"></i>#}
+{#          <span>Consultation Fees</span>#}
+{#        </div>#}
+{#        <div class="field-value">₹{{ eye_specialist.consultation_fees }}</div>#}
+{#      </div>#}
+{##}
+{#      <div class="profile-field">#}
+{#        <div class="field-label">#}
+{#          <i class="fa fa-location-dot field-icon"></i>#}
+{#          <span>Latitude</span>#}
+{#        </div>#}
+{#        <div class="field-value">{{ eye_specialist.latitude }}</div>#}
+{#      </div>#}
+{##}
+{#      <div class="profile-field">#}
+{#        <div class="field-label">#}
+{#          <i class="fa fa-location-dot field-icon"></i>#}
+{#          <span>Longitude</span>#}
+{#        </div>#}
+{#        <div class="field-value">{{ eye_specialist.longitude }}</div>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Document Section -->#}
+{#    <div class="document-section">#}
+{#      <div class="document-label">#}
+{#        <i class="fa fa-file-pdf field-icon"></i>#}
+{#        <span>Proof Document</span>#}
+{#      </div>#}
+{#      {% if eye_specialist.proof %}#}
+{#        {% if eye_specialist.proof.url %}#}
+{#          <a href="{{ eye_specialist.proof.url }}" target="_blank" class="view-doc-btn">#}
+{#            <i class="fas fa-file-pdf"></i>#}
+{#            <span>View Document</span>#}
+{#          </a>#}
+{#        {% endif %}#}
+{#      {% else %}#}
+{#        <p class="no-document">No proof document uploaded</p>#}
+{#      {% endif %}#}
+{#    </div>#}
+{#  </div>#}
+{#</div>#}
+{##}
+{#<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">#}
+{##}
+{#{% include 'public_footer.html' %}#}
+
+
+{% include 'eye_specialist_header.html' %}
+
+<style>
+  .profile-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+  }
+
+  .profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .profile-title {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .profile-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .profile-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .profile-field {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+  }
+
+  .profile-field:hover {
+    background: #f1f5f9;
+    border-color: rgba(14, 165, 169, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .field-icon {
+    color: var(--accent);
+    font-size: 16px;
+  }
+
+  .field-value {
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .document-section {
+    background: linear-gradient(135deg, rgba(14, 165, 169, 0.05), rgba(124, 211, 252, 0.05));
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    border: 1px solid rgba(14, 165, 169, 0.15);
+    margin-top: 30px;
+  }
+
+  .document-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .view-doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px var(--ring);
+  }
+
+  .view-doc-btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--ring);
+    color: white;
+  }
+
+  .no-document {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .profile-card {
+      padding: 24px;
+    }
+    .profile-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="profile-container">
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <h1 class="profile-title">👨‍⚕️ My Profile</h1>
+    <p class="profile-subtitle">View your professional information</p>
+
+    <!-- ✅ EDIT PROFILE BUTTON -->
+    <div style="margin-top:20px;">
+      <a href="{% url 'eye_specialist_edit_profile' %}"
+         class="view-doc-btn"
+         style="background:linear-gradient(135deg,#0ea5a9,#38bdf8);">
+        <i class="fa fa-edit"></i>
+        Edit Profile
+      </a>
+    </div>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <div class="profile-grid">
+
+      <div class="profile-field">
+        <div class="field-label"><i class="fa fa-user field-icon"></i>Name</div>
+        <div class="field-value">{{ eye_specialist.name }}</div>
+      </div>
+
+      <div class="profile-field">
+        <div class="field-label"><i class="fa fa-graduation-cap field-icon"></i>Qualification</div>
+        <div class="field-value">{{ eye_specialist.qualification }}</div>
+      </div>
+
+      <div class="profile-field">
+        <div class="field-label"><i class="fa fa-phone field-icon"></i>Phone</div>
+        <div class="field-value">{{ eye_specialist.phone }}</div>
+      </div>
+
+      <div class="profile-field">
+        <div class="field-label"><i class="fa fa-envelope field-icon"></i>Email</div>
+        <div class="field-value">{{ eye_specialist.email }}</div>
+      </div>
+
+      <div class="profile-field">
+        <div class="field-label"><i class="fa fa-map-marker-alt field-icon"></i>Place</div>
+        <div class="field-value">{{ eye_specialist.place }}</div>
+      </div>
+
+      <div class="profile-field">
+        <div class="field-label"><i class="fa fa-indian-rupee-sign field-icon"></i>Consultation Fees</div>
+        <div class="field-value">₹{{ eye_specialist.consultation_fees }}</div>
+      </div>
+
+      <div class="profile-field">
+        <div class="field-label"><i class="fa fa-location-dot field-icon"></i>Latitude</div>
+        <div class="field-value">{{ eye_specialist.latitude }}</div>
+      </div>
+
+      <div class="profile-field">
+        <div class="field-label"><i class="fa fa-location-dot field-icon"></i>Longitude</div>
+        <div class="field-value">{{ eye_specialist.longitude }}</div>
+      </div>
+
+    </div>
+
+    <!-- Proof Document -->
+    <div class="document-section">
+      <div class="document-label">
+        <i class="fa fa-file-pdf field-icon"></i>
+        Proof Document
+      </div>
+
+      {% if eye_specialist.proof %}
+        <a href="{{ eye_specialist.proof.url }}" target="_blank" class="view-doc-btn">
+          <i class="fa fa-file-pdf"></i>
+          View Document
+        </a>
+      {% else %}
+        <p class="no-document">No proof document uploaded</p>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+{% include 'public_footer.html' %}

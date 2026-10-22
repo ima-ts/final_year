@@ -1,0 +1,85 @@
+{% include 'store_header.html' %}  <!-- optional: include your store header -->
+
+<section style="min-height: calc(100vh - 80px); background:#f5f6fa; padding:40px 20px;">
+    <div style="max-width:1200px; margin:0 auto; background:white; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h2 style="text-align:center; color:#003366; margin-bottom:30px;">All Orders</h2>
+
+        {% if orders %}
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; text-align:center; font-family:Arial, sans-serif;">
+                <thead style="background-color:#003366; color:white;">
+                    <tr>
+                        <th style="padding:10px;">Order ID</th>
+                        <th style="padding:10px;">Product</th>
+                        <th style="padding:10px;">Image</th>
+                        <th style="padding:10px;">Price</th>
+                        <th style="padding:10px;">User Name</th>
+                        <th style="padding:10px;">User Email</th>
+                        <th style="padding:10px;">User Phone</th>
+                        <th style="padding:10px;">Address</th>
+                        <th style="padding:10px;">Status</th>
+                        <th style="padding:10px;">Payment Amount</th>
+                        <th style="padding:10px;">Payment Date</th>
+                        <th style="padding:10px;">Order Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr style="border-bottom:1px solid #ddd;">
+                        <td style="padding:10px;">{{ order.id }}</td>
+                        <td style="padding:10px;">{{ order.product.product_name }}</td>
+                        <td style="padding:10px;">
+                            {% if order.product.image %}
+                                <img src="{{ order.product.image.url }}" alt="Product Image" style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
+                            {% else %}
+                                No Image
+                            {% endif %}
+                        </td>
+                        <td style="padding:10px;">₹{{ order.product.price }}</td>
+
+                        {% if order.user_profile %}
+                            <td style="padding:10px;">{{ order.user_profile.first_name }} {{ order.user_profile.last_name }}</td>
+                            <td style="padding:10px;">{{ order.user_profile.email }}</td>
+                            <td style="padding:10px;">{{ order.user_profile.phone }}</td>
+                            <td style="padding:10px;">{{ order.address }}</td>
+                        {% else %}
+                            <td colspan="4" style="padding:10px; color:gray;">User profile not available</td>
+                        {% endif %}
+
+                        <td style="padding:10px;">
+                            {% if order.status == "paid" %}
+                                <span style="color:green; font-weight:bold;">Paid</span>
+                            {% else %}
+                                <span style="color:red;">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td style="padding:10px;">
+                            {% if order.payment and order.status == "paid" %}
+                                ₹{{ order.payment.amount }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td style="padding:10px;">
+                            {% if order.payment and order.status == "paid" %}
+                                {{ order.payment.date }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td style="padding:10px;">{{ order.date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="text-align:center; color:#555; font-size:18px;">No orders found.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% include 'public_footer.html' %}

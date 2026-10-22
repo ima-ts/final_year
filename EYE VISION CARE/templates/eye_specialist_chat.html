@@ -1,0 +1,202 @@
+{% include 'eye_specialist_header.html' %}
+
+<style>
+  :root {
+    --accent: #0ea5e9;       /* match complaints page */
+    --accent-dark: #0284c7;  /* hover */
+    --text: #212529;
+    --muted: #6c757d;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8fafc;
+  }
+
+  h2 {
+    text-align: center;
+    margin: 20px 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  #chat-container {
+    max-width: 600px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    height: 70vh;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+  }
+
+  #chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .message {
+    padding: 10px 14px;
+    border-radius: 12px;
+    max-width: 70%;
+    font-size: 14px;
+  }
+
+  .user {
+    background-color: #e0f2fe;
+    align-self: flex-start;
+    color: var(--text);
+  }
+
+  .specialist {
+    background-color: var(--accent);
+    color: white;
+    align-self: flex-end;
+  }
+
+  form {
+    display: flex;
+    gap: 8px;
+  }
+
+  input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+  }
+
+  button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    #chat-container {
+      width: 90%;
+    }
+
+    .message {
+      max-width: 90%;
+      font-size: 13px;
+    }
+
+    input {
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+
+    button {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+  }
+</style>
+
+<h2>Chat with {{ user.name }}</h2>
+
+<div id="chat-container">
+  <div id="chat-messages"></div>
+
+  <form id="chat-input">
+    <input type="text" id="messageInput" placeholder="Type your message..." autocomplete="off" required />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  const chatMessages = document.getElementById('chat-messages');
+  const messageInput = document.getElementById('messageInput');
+  const eye_specialistId = parseInt("{{ eye_specialist }}");
+  const userId = parseInt("{{ user.USER_id }}");
+
+  function addMessage(text, sender) {
+    const div = document.createElement('div');
+    div.classList.add('message');
+    div.classList.add(sender === 'specialist' ? 'specialist' : 'user');
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  async function loadMessages() {
+    try {
+      const res = await fetch("{% url 'eye_specialist_view_chat' %}", {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          eye_specialist_id: eye_specialistId,
+          user_id: userId
+        }),
+      });
+
+      const data = await res.json();
+      if (data.status === 'ok') {
+        chatMessages.innerHTML = '';
+        data.messages.forEach(msg => {
+          const sender = parseInt(msg.from) === eye_specialistId ? 'specialist' : 'user';
+          addMessage(msg.message, sender);
+        });
+      }
+    } catch (err) {
+      console.error("Error loading messages:", err);
+    }
+  }
+
+  async function sendMessage(event) {
+    event.preventDefault();
+    const text = messageInput.value.trim();
+    if (!text) return;
+
+    try {
+      const res = await fetch("{% url 'eye_specialist_send_chat' %}", {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          eye_specialist_id: eye_specialistId,
+          user_id: userId,
+          message: text
+        }),
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        addMessage(text, 'specialist');
+        messageInput.value = '';
+      }
+    } catch (err) {
+      console.error("Send error:", err);
+    }
+  }
+
+  document.getElementById('chat-input').addEventListener('submit', sendMessage);
+
+  // Load messages initially
+  loadMessages();
+
+  // Auto-refresh every 2 seconds
+  setInterval(loadMessages, 2000);
+</script>
+
+{% include 'public_footer.html' %}

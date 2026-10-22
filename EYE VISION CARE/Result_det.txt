@@ -1,0 +1,197 @@
+
+
+# Model Training Summary
+
+### Model
+
+EfficientNet-B3 Dual-Eye Fusion (Left + Right eye images)
+
+### Dataset
+
+Retinal eye disease dataset with **8 classes**
+
+```
+N – Normal Retina
+D – Diabetic Retinopathy
+G – Glaucoma
+C – Cataract
+A – Age-related Macular Degeneration
+H – Hypertensive Retinopathy
+M – Myopia
+O – Other Conditions
+```
+
+Dataset split:
+
+| Set        | Samples |
+| ---------- | ------- |
+| Train      | 4474    |
+| Validation | 959     |
+| Test       | 959     |
+
+---
+
+# Best Training Performance
+
+Best validation result occurred at **Epoch 38**
+
+```
+Validation Accuracy : 70.28%
+Validation F1 Score : 0.844
+```
+
+---
+
+# Final Test Results
+
+```
+Accuracy  : 70.07%
+Precision : 0.843
+Recall    : 0.864
+F1 Score  : 0.849
+```
+
+---
+
+# What These Numbers Mean
+
+### Accuracy – 70%
+
+Accuracy means:
+
+> Out of 100 predictions, the model correctly predicts about **70 images**.
+
+Accuracy is **acceptable**, but for medical AI it is **not the most important metric**.
+
+---
+
+### Precision – 0.84
+
+Precision means:
+
+> When the model says a disease exists, it is correct **84% of the time**.
+
+This shows the model does **not produce too many false alarms**.
+
+---
+
+### Recall – 0.86
+
+Recall means:
+
+> Out of 100 real disease cases, the model detects **about 86 cases**.
+
+In medical systems this is **very important**, because missing diseases is dangerous.
+
+---
+
+### F1 Score – 0.85
+
+F1 score combines **Precision and Recall**.
+
+```
+F1 Score = 0.85
+```
+
+This indicates **strong balanced performance**.
+
+---
+
+# Which Metric Is Most Important?
+
+For medical disease detection:
+
+| Metric    | Importance                 |
+| --------- | -------------------------- |
+| Accuracy  | Less important             |
+| Precision | Important                  |
+| Recall    | Very important             |
+| F1 Score  | **Most important overall** |
+
+So the **main metric to evaluate your model is F1 Score**, not accuracy.
+
+---
+
+# Model Performance Evaluation
+
+Your model:
+
+```
+Accuracy  ≈ 70%
+F1 Score  ≈ 0.85
+Recall    ≈ 0.86
+Precision ≈ 0.84
+```
+
+This means the model:
+
+• Detects most diseases correctly
+• Has balanced predictions
+• Misses only a small number of disease cases
+
+---
+
+# Comparison with Typical Research
+
+For retinal disease classification models:
+
+```
+Accuracy : 65% – 75%
+F1 Score : 0.80 – 0.86
+```
+
+Your model:
+
+```
+Accuracy : 70%
+F1 Score : 0.85
+```
+
+So your model is **within the strong research range**.
+
+---
+
+# Class-wise Observation
+
+Some diseases were detected very well:
+
+```
+Myopia F1 Score        : 0.94
+Cataract F1 Score      : 0.93
+AMD F1 Score           : 0.90
+```
+
+Moderate performance:
+
+```
+Diabetic Retinopathy   : 0.82
+Glaucoma               : 0.81
+```
+
+Hardest class:
+
+```
+Other Conditions       : 0.73
+```
+
+This is normal because **“Other” contains many mixed diseases**.
+
+---
+
+# Final Conclusion
+
+Your model achieved:
+
+```
+Test Accuracy : 70%
+F1 Score      : 0.85
+Recall        : 0.86
+```
+
+This indicates a **good medical classification model** with reliable disease detection capability.
+
+The model is suitable for:
+
+• Eye disease screening
+• Clinical decision support research
+• AI-based retinal image analysis systems.

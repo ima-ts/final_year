@@ -1,0 +1,67 @@
+{% include 'admin_header.html' %}
+
+<main class="main-content">
+  <div class="container-fluid">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+      <h2 class="fw-bold text-primary mb-4 text-center">
+        <i class="fas fa-eye me-2"></i>Eye Specialist Management
+      </h2>
+
+      {% if eye_specialist %}
+      <div class="row g-4">
+        {% for e in eye_specialist %}
+        <div class="col-md-4">
+          <div class="card shadow border-0 rounded-4 h-100">
+            <div class="card-body">
+              <h5 class="card-title text-primary fw-bold mb-2">
+                <i class="fas fa-user-md me-2"></i>{{ e.name }}
+              </h5>
+              <p class="text-muted mb-1"><strong>Username:</strong> {{ e.USER.username }}</p>
+              <p class="text-muted mb-1"><strong>Qualification:</strong> {{ e.qualification }}</p>
+              <p class="text-muted mb-1"><strong>Phone:</strong> {{ e.phone }}</p>
+              <p class="text-muted mb-1"><strong>Email:</strong> {{ e.email }}</p>
+              <p class="text-muted mb-1"><strong>Place:</strong> {{ e.place }}</p>
+              <p class="text-muted mb-1"><strong>Latitude:</strong> {{ e.latitude }}</p>
+              <p class="text-muted mb-3"><strong>Longitude:</strong> {{ e.longitude }}</p>
+
+              <a href="{{ e.proof.url }}" target="_blank" class="btn btn-outline-info btn-sm mb-3">
+                <i class="fas fa-file-alt me-1"></i> View Proof
+              </a>
+
+              {% if e.approval_status == 'approved' %}
+                <span class="badge bg-success px-3 py-2">Approved</span>
+              {% elif e.approval_status == 'rejected' %}
+                <span class="badge bg-danger px-3 py-2">Rejected</span>
+              {% else %}
+                <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+              {% endif %}
+
+              <div class="mt-3">
+                {% if e.approval_status == 'pending' %}
+                  <a href="{% url 'admin_approve_eye_specialist' e.id %}" class="btn btn-success btn-sm me-1">
+                    <i class="fas fa-check"></i> Approve
+                  </a>
+                  <a href="{% url 'admin_reject_eye_specialist' e.id %}" class="btn btn-danger btn-sm">
+                    <i class="fas fa-times"></i> Reject
+                  </a>
+                {% elif e.approval_status == 'approved' %}
+                  <button class="btn btn-secondary btn-sm" disabled>
+                    <i class="fas fa-check-circle"></i> Approved
+                  </button>
+                {% elif e.approval_status == 'rejected' %}
+                  <button class="btn btn-secondary btn-sm" disabled>
+                    <i class="fas fa-ban"></i> Rejected
+                  </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+        <p class="text-center text-muted mt-4">No Eye Specialists found.</p>
+      {% endif %}
+    </div>
+  </div>
+</main>

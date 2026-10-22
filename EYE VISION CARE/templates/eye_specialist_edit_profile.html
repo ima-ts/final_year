@@ -1,0 +1,139 @@
+{% include 'eye_specialist_header.html' %}
+
+<section class="hero" style="min-height:calc(100vh - 80px); display:flex; justify-content:center; align-items:flex-start; padding-top:50px; padding-bottom:50px;">
+  <div style="max-width:700px; width:100%;">
+    <div class="card" style="padding:30px; border-radius:16px; box-shadow:0 12px 28px rgba(0,0,0,.06);">
+
+      <h2 style="text-align:center; margin-bottom:24px; color:var(--text); font-size:28px; font-weight:600;">
+        Edit Eye Specialist Profile
+      </h2>
+
+      <form method="POST" enctype="multipart/form-data"
+            onsubmit="return validateForm()"
+            style="display:flex; flex-wrap:wrap; gap:20px;">
+        {% csrf_token %}
+
+        <!-- Left Column -->
+        <div style="flex:1; min-width:250px;">
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Full Name</label>
+          <input type="text" id="name" name="name" value="{{ eye_specialist.name }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Phone</label>
+          <input type="text" id="phone" name="phone" value="{{ eye_specialist.phone }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Place</label>
+          <input type="text" id="place" name="place" value="{{ eye_specialist.place }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+        </div>
+
+        <!-- Right Column -->
+        <div style="flex:1; min-width:250px;">
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Qualification</label>
+          <input type="text" id="qualification" name="qualification" value="{{ eye_specialist.qualification }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Email</label>
+          <input type="email" id="email" name="email" value="{{ eye_specialist.email }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Consultation Fees</label>
+          <input type="text" id="consultation_fees" name="consultation_fees"
+                 value="{{ eye_specialist.consultation_fees }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+        </div>
+
+        <!-- Full Width -->
+        <div style="flex:1 1 100%;">
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Upload Proof (optional)</label>
+          <input type="file" name="proof" style="width:100%; margin-bottom:15px;">
+
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Latitude</label>
+          <input type="text" id="slati" name="latitude" value="{{ eye_specialist.latitude }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+
+          <label style="display:block; margin-bottom:6px; font-weight:500;">Longitude</label>
+          <input type="text" id="elongi" name="longitude" value="{{ eye_specialist.longitude }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; font-size:14px;">
+
+          <button type="button" class="btn btn-outline"
+                  style="width:100%; margin-bottom:15px;"
+                  onclick="pickLocation()">
+            Pick Location on Map
+          </button>
+
+          <div id="dvMap"
+               style="width:100%; height:250px; border:1px solid #ccc; border-radius:8px; margin-bottom:15px;">
+          </div>
+        </div>
+
+        <div style="flex:1 1 100%;">
+          <button type="submit" class="btn btn-primary"
+                  style="width:100%; padding:12px; font-weight:600;">
+            Update Profile
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+{% include 'public_footer.html' %}
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD3MPnSnyWwNmpnVEFkaddVvy_GWtxSejs"></script>
+
+<script>
+function pickLocation() {
+    var lat = parseFloat(document.getElementById("slati").value) || 9.9763482;
+    var lng = parseFloat(document.getElementById("elongi").value) || 76.286272;
+
+    var map = new google.maps.Map(document.getElementById("dvMap"), {
+        center: { lat: lat, lng: lng },
+        zoom: 13,
+        mapTypeId: google.maps.MapTypeId.ROADMAP
+    });
+
+    var marker = new google.maps.Marker({
+        position: { lat: lat, lng: lng },
+        map: map
+    });
+
+    google.maps.event.addListener(map, 'click', function (e) {
+        document.getElementById("slati").value = e.latLng.lat();
+        document.getElementById("elongi").value = e.latLng.lng();
+        marker.setPosition(e.latLng);
+    });
+}
+
+// ✅ FORM VALIDATION
+function validateForm() {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let fees = document.getElementById("consultation_fees").value.trim();
+
+    if (!/^[A-Za-z\s]+$/.test(name)) {
+        alert("Name must contain only alphabets.");
+        return false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Please enter a valid email address.");
+        return false;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Phone number must be exactly 10 digits.");
+        return false;
+    }
+
+    if (isNaN(fees) || fees === "") {
+        alert("Consultation fees must be numbers only.");
+        return false;
+    }
+
+    return true;
+}
+</script>

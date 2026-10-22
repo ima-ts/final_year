@@ -1,0 +1,170 @@
+{% include 'eye_specialist_header.html' %}
+
+<style>
+  body {
+    background: #f8fafc;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .page-title {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .page-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .booking-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+  }
+
+  .booking-card:hover {
+    background: rgba(14,165,169,0.02);
+  }
+
+  .booking-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .booking-info {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--text);
+    display: flex;
+  }
+
+  .booking-info .label {
+    width: 150px;
+    font-weight: 600;
+  }
+
+  .booking-info .value {
+    flex: 1;
+  }
+
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .button-group .btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: #0ea5e9;
+    color: #fff;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+  }
+
+  .btn-success {
+    background: #059669;
+    color: #fff;
+    border: none;
+  }
+
+  .btn-success:hover {
+    background: #047857;
+    transform: translateY(-2px);
+  }
+
+  .btn-warning {
+    background: #facc15;
+    color: #212529;
+    border: none;
+  }
+
+  .btn-warning:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .booking-info {
+      flex-direction: column;
+    }
+
+    .booking-info .label {
+      width: 100%;
+      margin-bottom: 4px;
+    }
+
+    .button-group {
+      justify-content: flex-start;
+    }
+  }
+</style>
+
+<div class="container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">💬 Paid Bookings</h1>
+    <p class="page-subtitle">View and manage your paid consultations</p>
+  </div>
+
+  {% if bookings %}
+    {% for b in bookings %}
+      <div class="booking-card">
+        <div class="booking-title">{{ b.user.username }}</div>
+
+        <div class="booking-info"><span class="label">Description:</span> <span class="value">{{ b.description }}</span></div>
+        <div class="booking-info"><span class="label">Booking Status:</span> <span class="value">{{ b.booking_status }}</span></div>
+        <div class="booking-info"><span class="label">Payment Status:</span> <span class="value">{{ b.payment_status }}</span></div>
+        <div class="booking-info"><span class="label">Created At:</span> <span class="value">{{ b.created_at }}</span></div>
+        <div class="booking-info"><span class="label">Specialist:</span> <span class="value">{{ b.consultation_schedule.eye_specialist.name }}</span></div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+          <a href="{% url 'eye_specialist_chat' b.user.id %}" style="background: var(--accent);color: white" class="btn btn-primary">💬 Chat</a>
+          <a href="{% url 'eye_specialist_check_eye' %}" style="background: var(--accent);color: white" class="btn btn-warning">👁️ Eye Disease Detection</a>
+          <a href="{% url 'eye_specialist_diagnosis' b.user.id %}" style="background: var(--accent);color: white" class="btn btn-warning">🩺 View / Update Diagnosis</a>
+          <a href="{% url 'eye_specialist_prescription' b.id %}" style="background: var(--accent);color: white" class="btn btn-success">💊 Manage Prescription</a>
+          <a href="{% url 'eye_specialist_diet_plan' b.id %}" style="background: var(--accent);color: white" class="btn btn-warning">🥗 Manage Diet Plans</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="alert alert-warning text-center">
+      No paid bookings found.
+    </div>
+  {% endif %}
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% include 'public_footer.html' %}

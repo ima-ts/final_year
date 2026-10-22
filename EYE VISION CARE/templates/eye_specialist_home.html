@@ -1,0 +1,241 @@
+{% include 'eye_specialist_header.html' %}
+
+<style>
+  .dashboard-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+  }
+
+  .welcome-section {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .welcome-title {
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+
+  .welcome-subtitle {
+    color: var(--muted);
+    font-size: 18px;
+    margin: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .hero-visual {
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: center;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .dashboard-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dashboard-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), #7dd3fc);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(14, 165, 169, 0.15);
+  }
+
+  .dashboard-card:hover::before {
+    opacity: 1;
+  }
+
+  .card-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 10px;
+  }
+
+  .card-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 20px;
+    line-height: 1.5;
+  }
+
+  .card-button {
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px var(--ring);
+  }
+
+  .card-button:hover {
+    background: var(--accent-dark);
+    transform: scale(1.02);
+  }
+
+  .info-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 40px;
+    margin: 50px 0;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .info-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .info-content h3 {
+    font-size: 24px;
+    color: var(--text);
+    margin: 0 0 16px;
+  }
+
+  .info-content p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+    }
+    .info-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>
+
+<div class="dashboard-container">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <h1 class="welcome-title">Welcome Back, Doctor 👨‍⚕️</h1>
+    <p class="welcome-subtitle">
+      Manage your practice efficiently with your comprehensive dashboard
+    </p>
+  </div>
+
+  <!-- Hero Image -->
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&h=400&fit=crop"
+         alt="Eye Care Professional"
+         class="hero-image">
+  </div>
+
+  <!-- Dashboard Cards -->
+  <div class="dashboard-grid">
+    <!-- Consulting Schedule Card -->
+    <div class="dashboard-card">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop"
+           alt="Schedule Management"
+           class="card-image">
+      <h3 class="card-title">Consulting Schedule</h3>
+      <p class="card-description">
+        Set your availability and manage your consultation hours
+      </p>
+      <a href="/eye_specialist_add_consultating_time" class="card-button">Manage Schedule</a>
+    </div>
+
+    <!-- Bookings Card -->
+    <div class="dashboard-card">
+      <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=300&fit=crop"
+           alt="Appointment Bookings"
+           class="card-image">
+      <h3 class="card-title">View Bookings</h3>
+      <p class="card-description">
+        Check all upcoming and pending appointment bookings
+      </p>
+      <a href="/eye_specialist_view_booking" class="card-button">View Bookings</a>
+    </div>
+
+    <!-- Patients Card -->
+    <div class="dashboard-card">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=300&fit=crop"
+           alt="Patient Records"
+           class="card-image">
+      <h3 class="card-title">Patient Records</h3>
+      <p class="card-description">
+        Access patient history and manage confirmed appointments
+      </p>
+      <a href="/eye_specialist_view_paid_bookings" class="card-button">View Patients</a>
+    </div>
+  </div>
+
+  <!-- Info Section -->
+  <div class="info-section">
+    <div class="info-grid">
+      <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?w=500&h=400&fit=crop"
+           alt="Eye Examination"
+           class="info-image">
+      <div class="info-content">
+        <h3>Comprehensive Eye Care</h3>
+        <p>
+          Providing excellence in ophthalmology with state-of-the-art diagnostic equipment
+          and personalized treatment plans. Our platform helps you streamline patient management,
+          schedule appointments efficiently, and maintain detailed medical records for optimal care delivery.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% include 'public_footer.html' %}

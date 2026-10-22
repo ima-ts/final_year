@@ -1,0 +1,90 @@
+{% include 'admin_header.html' %}
+
+<main class="main-content">
+  <div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-lg p-4 mb-4">
+
+          <h3 class="text-center mb-4 fw-bold text-primary">
+            <i class="fas fa-bell me-2"></i> Send Notification
+          </h3>
+
+          <!-- Messages -->
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} text-center">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <!-- Notification Form -->
+          <form method="POST">
+            {% csrf_token %}
+
+            <!-- Select Eye Specialist -->
+            <div class="mb-3">
+              <label for="eye_specialist" class="form-label fw-semibold">Select Eye Specialist</label>
+              <select class="form-select" id="eye_specialist" name="eye_specialist" required>
+                <option value="">-- Select Specialist --</option>
+                {% for specialist in eye_specialists %}
+                  <option value="{{ specialist.id }}">{{ specialist.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Notification Text -->
+            <div class="mb-3">
+              <label for="notification_text" class="form-label fw-semibold">Notification Text</label>
+              <textarea class="form-control" id="notification_text" name="notification_text" rows="4" placeholder="Enter notification..." required></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane me-1"></i> Send Notification
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Notifications Table -->
+        <div class="card shadow-lg p-4">
+          <h4 class="text-center mb-4 fw-bold text-secondary">
+            <i class="fas fa-list me-2"></i> All Notifications
+          </h4>
+
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Eye Specialist</th>
+                  <th>Notification</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for n in notifications %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ n.eye_specialist.name }}</td>
+                  <td>{{ n.notification_text }}</td>
+                  <td>{{ n.date }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="4" class="text-center text-muted">No notifications sent yet.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

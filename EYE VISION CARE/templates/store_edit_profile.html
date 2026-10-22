@@ -1,0 +1,157 @@
+{% include 'store_header.html' %}
+
+<section class="hero" style="min-height:calc(100vh - 80px); display:flex; justify-content:center; align-items:flex-start; padding-top:50px; padding-bottom:50px;">
+  <div style="max-width:700px; width:100%;">
+    <div class="card" style="padding:30px; border-radius:16px; box-shadow:0 12px 28px rgba(0,0,0,.06);">
+
+      <h2 style="text-align:center; margin-bottom:24px; color:var(--text); font-size:28px; font-weight:600;">
+        Edit Store Profile
+      </h2>
+
+      <!-- Messages -->
+      {% if messages %}
+        {% for message in messages %}
+          <div style="color:{% if message.tags == 'error' %}red{% else %}green{% endif %};
+                      text-align:center; margin-bottom:15px;">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST" enctype="multipart/form-data"
+            onsubmit="return validateForm()"
+            style="display:flex; flex-wrap:wrap; gap:20px;">
+        {% csrf_token %}
+
+        <!-- Left Column -->
+        <div style="flex:1; min-width:250px;">
+          <label>Store Name</label>
+          <input type="text" id="store_name" name="store_name"
+                 value="{{ store.store_name }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px;
+                        border:1px solid #ccc; border-radius:8px;">
+
+          <label>Email</label>
+          <input type="email" id="email" name="email"
+                 value="{{ store.email }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px;
+                        border:1px solid #ccc; border-radius:8px;">
+        </div>
+
+        <!-- Right Column -->
+        <div style="flex:1; min-width:250px;">
+          <label>Phone</label>
+          <input type="text" id="phone" name="phone"
+                 value="{{ store.phone }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px;
+                        border:1px solid #ccc; border-radius:8px;">
+
+          <label>Place</label>
+          <input type="text" id="place" name="place"
+                 value="{{ store.place }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px;
+                        border:1px solid #ccc; border-radius:8px;">
+        </div>
+
+        <!-- Full Width -->
+        <div style="flex:1 1 100%;">
+          <label>Upload Proof (optional)</label>
+          <input type="file" name="proof" style="width:100%; margin-bottom:15px;">
+
+          <label>Latitude</label>
+          <input type="text" id="slati" name="latitude"
+                 value="{{ store.latitude }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px;
+                        border:1px solid #ccc; border-radius:8px;">
+
+          <label>Longitude</label>
+          <input type="text" id="elongi" name="longitude"
+                 value="{{ store.longitude }}" required
+                 style="width:100%; padding:10px; margin-bottom:15px;
+                        border:1px solid #ccc; border-radius:8px;">
+
+          <button type="button" class="btn btn-outline"
+                  style="width:100%; margin-bottom:15px;"
+                  onclick="pickLocation()">
+            Pick Location on Map
+          </button>
+
+          <div id="dvMap"
+               style="width:100%; height:250px;
+                      border:1px solid #ccc; border-radius:8px;
+                      margin-bottom:15px;"></div>
+        </div>
+
+        <div style="flex:1 1 100%;">
+          <button type="submit" class="btn btn-primary"
+                  style="width:100%; padding:12px; font-weight:600;">
+            Update Profile
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+{% include 'public_footer.html' %}
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD3MPnSnyWwNmpnVEFkaddVvy_GWtxSejs"></script>
+
+<script>
+function pickLocation() {
+    var lat = parseFloat(document.getElementById("slati").value) || 9.9763482;
+    var lng = parseFloat(document.getElementById("elongi").value) || 76.286272;
+
+    var map = new google.maps.Map(document.getElementById("dvMap"), {
+        center: { lat: lat, lng: lng },
+        zoom: 13,
+        mapTypeId: google.maps.MapTypeId.ROADMAP
+    });
+
+    var marker = new google.maps.Marker({
+        position: { lat: lat, lng: lng },
+        map: map
+    });
+
+    google.maps.event.addListener(map, 'click', function (e) {
+        document.getElementById("slati").value = e.latLng.lat();
+        document.getElementById("elongi").value = e.latLng.lng();
+        marker.setPosition(e.latLng);
+    });
+}
+
+// ✅ VALIDATION (same logic as registration)
+function validateForm() {
+    let storeName = document.getElementById("store_name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let place = document.getElementById("place").value.trim();
+
+    let nameRegex = /^[A-Za-z\s]+$/;
+    let phoneRegex = /^[0-9]{10}$/;
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!nameRegex.test(storeName)) {
+        alert("Store name must contain only alphabets.");
+        return false;
+    }
+
+    if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        return false;
+    }
+
+    if (!phoneRegex.test(phone)) {
+        alert("Phone number must be exactly 10 digits.");
+        return false;
+    }
+
+    if (!nameRegex.test(place)) {
+        alert("Place must contain only alphabets.");
+        return false;
+    }
+
+    return true;
+}
+</script>

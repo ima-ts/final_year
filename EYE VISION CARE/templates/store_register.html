@@ -1,0 +1,150 @@
+{% include 'public_header.html' %}
+
+<!-- Store Registration Hero Section -->
+<section class="hero" style="min-height:calc(100vh - 80px); display:flex; justify-content:center; align-items:flex-start; padding-top:50px; padding-bottom:50px;">
+  <div style="max-width:700px; width:100%;">
+    <div class="card" style="padding:30px; border-radius:16px; box-shadow:0 12px 28px rgba(0,0,0,.06);">
+      <h2 style="text-align:center; margin-bottom:24px; color:var(--text); font-size:28px; font-weight:600;">Store Registration</h2>
+
+      <!-- Success/Error Messages -->
+      {% if messages %}
+          {% for message in messages %}
+              <div style="color: {% if message.tags == 'error' %}red{% else %}green{% endif %}; text-align:center; margin-bottom:15px;">
+                  {{ message }}
+              </div>
+          {% endfor %}
+      {% endif %}
+
+      <form method="POST" action="/store_register" enctype="multipart/form-data" onsubmit="return validateForm()" style="display:flex; flex-wrap:wrap; gap:20px;">
+        {% csrf_token %}
+
+        <!-- Left Column -->
+        <div style="flex:1; min-width:250px;">
+          <label>Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter username" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+
+          <label>Store Name</label>
+          <input type="text" id="store_name" name="store_name" placeholder="Enter store name" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+
+          <label>Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter email" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+        </div>
+
+        <!-- Right Column -->
+        <div style="flex:1; min-width:250px;">
+          <label>Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+
+          <label>Phone</label>
+          <input type="text" id="phone" name="phone" placeholder="Enter phone number" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+
+          <label>Place</label>
+          <input type="text" id="place" name="place" placeholder="Enter place" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+        </div>
+
+        <!-- Full-width fields -->
+        <div style="flex:1 1 100%;">
+          <label>Upload Proof</label>
+          <input type="file" id="proof" name="proof" required style="width:100%; margin-bottom:15px;">
+
+          <label>Latitude</label>
+          <input type="text" name="latitude" id="slati" placeholder="Enter latitude" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+
+          <label>Longitude</label>
+          <input type="text" name="longitude" id="elongi" placeholder="Enter longitude" required
+                 style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+
+          <button type="button" class="btn btn-outline" style="width:100%; margin-bottom:15px;" onclick="pickLocation()">Pick Location on Map</button>
+          <div id="dvMap" style="width:100%; height:250px; border:1px solid #ccc; border-radius:8px; margin-bottom:15px;"></div>
+        </div>
+
+        <div style="flex:1 1 100%;">
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:12px; font-weight:600;">Register</button>
+        </div>
+      </form>
+
+      <p class="text-center" style="margin-top:15px; color:var(--muted); font-size:14px;">
+        Already have an account? <a href="/login" style="color:var(--accent);">Login Here</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% include 'public_footer.html' %}
+
+<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD3MPnSnyWwNmpnVEFkaddVvy_GWtxSejs&sensor=false"></script>
+
+<script type="text/javascript">
+function pickLocation() {
+    var mapOptions = {
+        center: new google.maps.LatLng(9.9763482, 76.286272),
+        zoom: 13,
+        mapTypeId: google.maps.MapTypeId.ROADMAP
+    };
+    var map = new google.maps.Map(document.getElementById("dvMap"), mapOptions);
+
+    google.maps.event.addListener(map, 'click', function (e) {
+        document.getElementById('slati').value = e.latLng.lat();
+        document.getElementById('elongi').value = e.latLng.lng();
+        new google.maps.Marker({ position: e.latLng, map: map });
+    });
+}
+
+// ✅ FORM VALIDATION FUNCTION
+function validateForm() {
+    let username = document.getElementById("username").value.trim();
+    let storeName = document.getElementById("store_name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let place = document.getElementById("place").value.trim();
+
+    // Username
+    if (username === "") {
+        alert("Username is required.");
+        return false;
+    }
+
+    // Store Name (only characters)
+    let nameRegex = /^[A-Za-z\s]+$/;
+    if (!nameRegex.test(storeName)) {
+        alert("Store name must contain only alphabets.");
+        return false;
+    }
+
+    // Email
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        return false;
+    }
+
+    // Password
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters long.");
+        return false;
+    }
+
+    // Phone (10 digits only)
+    let phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(phone)) {
+        alert("Phone number must be exactly 10 digits.");
+        return false;
+    }
+
+    // Place (only characters)
+    if (!nameRegex.test(place)) {
+        alert("Place must contain only alphabets.");
+        return false;
+    }
+
+    return true; // All validations passed
+}
+</script>
